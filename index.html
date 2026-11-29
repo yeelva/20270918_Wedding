@@ -356,7 +356,7 @@
 
     .sched-timeline {
       position: relative;
-      max-width: 620px;
+      width: 100%;
       margin: 0;
       padding: 4px 0;
     }
@@ -364,18 +364,17 @@
     .sched-timeline::before {
       content: '';
       position: absolute;
-      left: 40%;
+      left: 240px;
       top: 0;
       bottom: 0;
       width: 1px;
       background: var(--terra);
       opacity: 0.4;
-      transform: translateX(-50%);
     }
 
     .sched-row {
       display: grid;
-      grid-template-columns: 2fr 3fr;
+      grid-template-columns: 240px 1fr;
       margin-bottom: 44px;
     }
 
@@ -746,8 +745,9 @@
     @media (max-width: 500px) {
       .sched-row { grid-template-columns: 1fr; margin-bottom: 28px; }
       .sched-left { text-align: left; padding-right: 0; padding-left: 16px; border-left: 1px solid rgba(192,94,60,0.4); margin-bottom: 6px; }
-      .sched-right { padding-left: 16px; border-left: 1px solid rgba(192,94,60,0.4); padding-bottom: 4px; }
+      .sched-right { padding-left: 16px; border-left: 1px solid rgba(192,94,60,0.4); padding-bottom: 4px; min-width: 0; }
       .sched-timeline::before { display: none; }
+      .sched-timeline { width: 100%; }
       .travel-grid { grid-template-columns: 1fr; }
       .neon-title {
         white-space: normal;
