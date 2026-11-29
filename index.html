@@ -743,10 +743,12 @@
     }
 
     @media (max-width: 500px) {
-      .sched-row { grid-template-columns: 1fr; margin-bottom: 28px; }
-      .sched-left { text-align: left; padding-right: 0; padding-left: 16px; border-left: 1px solid rgba(192,94,60,0.4); margin-bottom: 6px; }
-      .sched-right { padding-left: 16px; border-left: 1px solid rgba(192,94,60,0.4); padding-bottom: 4px; min-width: 0; }
-      .sched-timeline::before { display: none; }
+      .sched-timeline::before { display: block; left: 7px; transform: none; }
+      .sched-row { position: relative; grid-template-columns: 1fr; margin-bottom: 24px; padding-left: 22px; }
+      .sched-row:last-child { margin-bottom: 0; }
+      .sched-row + .sched-row::before { content: ''; position: absolute; left: 7px; top: -12px; width: 6px; height: 6px; border-radius: 50%; background: rgba(192,94,60,0.55); transform: translateX(-50%); }
+      .sched-left { text-align: left; padding-right: 0; padding-left: 0; border-left: none; margin-bottom: 4px; }
+      .sched-right { padding-left: 0; border-left: none; padding-bottom: 0; min-width: 0; }
       .sched-timeline { width: 100%; }
       .travel-grid { grid-template-columns: 1fr; }
       .neon-title {
