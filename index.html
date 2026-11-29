@@ -355,29 +355,41 @@
     #schedule { background: var(--blush); }
 
     .sched-timeline {
-      display: flex;
-      flex-direction: column;
-      max-width: 560px;
+      position: relative;
+      max-width: 620px;
       margin: 0 auto;
+      padding: 4px 0;
     }
 
-    .sched-item {
-      width: 60%;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      padding: 22px 24px;
-      transition: background 0.15s;
+    .sched-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--terra);
+      opacity: 0.4;
+      transform: translateX(-50%);
     }
 
-    .sched-item.si-right { margin-left: auto; }
+    .sched-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 44px;
+    }
 
-    .sched-item:hover { background: #ede2d3; }
+    .sched-row:last-child { margin-bottom: 0; }
 
-    .sched-arrow {
-      display: block;
-      width: 100%;
-      overflow: visible;
-      flex-shrink: 0;
+    .sched-left {
+      text-align: right;
+      padding-right: 32px;
+    }
+
+    .sched-right {
+      padding-left: 32px;
+      display: flex;
+      align-items: flex-start;
     }
 
     .sched-time {
@@ -692,8 +704,8 @@
       .info-strip-inner { grid-template-columns: 1fr; }
       .info-item { border-right: none; border-bottom: 1px solid var(--border); padding: 24px 32px; }
       .info-item:last-child { border-bottom: none; }
-      .sched-item { width: 85%; margin-left: auto !important; margin-right: auto !important; }
-      .sched-arrow { height: 36px; }
+      .sched-left { padding-right: 20px; }
+      .sched-right { padding-left: 20px; }
       .travel-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .f-field.full { grid-column: span 1; }
@@ -732,7 +744,10 @@
     }
 
     @media (max-width: 500px) {
-      .sched-item { width: 92%; }
+      .sched-row { grid-template-columns: 1fr; margin-bottom: 28px; }
+      .sched-left { text-align: left; padding-right: 0; padding-left: 16px; border-left: 1px solid rgba(192,94,60,0.4); margin-bottom: 6px; }
+      .sched-right { padding-left: 16px; border-left: 1px solid rgba(192,94,60,0.4); padding-bottom: 4px; }
+      .sched-timeline::before { display: none; }
       .travel-grid { grid-template-columns: 1fr; }
       .neon-title {
         white-space: normal;
@@ -1135,54 +1150,54 @@
     </div>
     <div class="sched-timeline">
 
-      <div class="sched-item">
-        <div class="sched-time">4:00 PM</div>
-        <div class="sched-name">Welcome Cocktail Hour</div>
-        <div class="sched-desc">No waiting around — drinks and bites from the moment you arrive. Come say hi!</div>
+      <div class="sched-row">
+        <div class="sched-left">
+          <div class="sched-name">Welcome Cocktail Hour</div>
+          <div class="sched-time">4:00 PM</div>
+        </div>
+        <div class="sched-right">
+          <div class="sched-desc">No waiting around — drinks and bites from the moment you arrive. Come say hi!</div>
+        </div>
       </div>
 
-      <svg class="sched-arrow" viewBox="0 0 560 56" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 162,10 C 220,3 355,52 402,48" stroke="#c05e3c" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
-        <path d="M 391,40 L 405,48 L 392,56" stroke="#c05e3c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" fill="none"/>
-      </svg>
-
-      <div class="sched-item si-right">
-        <div class="sched-time">5:00 PM</div>
-        <div class="sched-name">Ceremony</div>
-        <div class="sched-desc">A short and sweet ceremony where we make it official.</div>
+      <div class="sched-row">
+        <div class="sched-left">
+          <div class="sched-name">Ceremony</div>
+          <div class="sched-time">5:00 PM</div>
+        </div>
+        <div class="sched-right">
+          <div class="sched-desc">A short and sweet ceremony where we make it official.</div>
+        </div>
       </div>
 
-      <svg class="sched-arrow" viewBox="0 0 560 56" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 398,10 C 340,3 205,52 158,48" stroke="#c05e3c" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
-        <path d="M 169,40 L 155,48 L 168,56" stroke="#c05e3c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" fill="none"/>
-      </svg>
-
-      <div class="sched-item">
-        <div class="sched-time">6:30 PM</div>
-        <div class="sched-name">Dinner</div>
-        <div class="sched-desc">Good food and even better company to celebrate :)</div>
+      <div class="sched-row">
+        <div class="sched-left">
+          <div class="sched-name">Dinner</div>
+          <div class="sched-time">6:30 PM</div>
+        </div>
+        <div class="sched-right">
+          <div class="sched-desc">Good food and even better company to celebrate :)</div>
+        </div>
       </div>
 
-      <svg class="sched-arrow" viewBox="0 0 560 56" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 162,10 C 220,3 355,52 402,48" stroke="#c05e3c" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
-        <path d="M 391,40 L 405,48 L 392,56" stroke="#c05e3c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" fill="none"/>
-      </svg>
-
-      <div class="sched-item si-right">
-        <div class="sched-time">8:00 PM</div>
-        <div class="sched-name">Dancing & Dessert</div>
-        <div class="sched-desc">Saved the best for last!</div>
+      <div class="sched-row">
+        <div class="sched-left">
+          <div class="sched-name">Dancing & Dessert</div>
+          <div class="sched-time">8:00 PM</div>
+        </div>
+        <div class="sched-right">
+          <div class="sched-desc">Saved the best for last!</div>
+        </div>
       </div>
 
-      <svg class="sched-arrow" viewBox="0 0 560 56" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M 398,10 C 340,3 205,52 158,48" stroke="#c05e3c" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
-        <path d="M 169,40 L 155,48 L 168,56" stroke="#c05e3c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" fill="none"/>
-      </svg>
-
-      <div class="sched-item">
-        <div class="sched-time">10:00 PM</div>
-        <div class="sched-name">After-party & Send-off</div>
-        <div class="sched-desc">Head over to the Mill Valley Corner Bar nearby for a nightcap, or head home and know we're so glad you were there.</div>
+      <div class="sched-row">
+        <div class="sched-left">
+          <div class="sched-name">After-party & Send-off</div>
+          <div class="sched-time">10:00 PM</div>
+        </div>
+        <div class="sched-right">
+          <div class="sched-desc">Head over to the Mill Valley Corner Bar nearby for a nightcap, or head home and know we're so glad you were there.</div>
+        </div>
       </div>
 
     </div>
