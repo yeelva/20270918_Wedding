@@ -1916,10 +1916,20 @@ Drive over the Golden Gate Bridge for the view or take the Golden Gate Ferry to 
   // Trigger subtle Ken Burns zoom-out on load
   requestAnimationFrame(() => screen.classList.add('loaded'));
 
-  btn.addEventListener('click', function () {
+  function onEnterKey(e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    enterSite();
+  }
+
+  function enterSite() {
+    document.removeEventListener('keydown', onEnterKey);
     screen.classList.add('fade-out');
     setTimeout(() => screen.remove(), 2100);
-  });
+  }
+
+  btn.addEventListener('click', enterSite);
+  document.addEventListener('keydown', onEnterKey);
 })();
 </script>
 
