@@ -1946,21 +1946,25 @@ Drive over the Golden Gate Bridge for the view or take the Golden Gate Ferry to 
     if (startY === null) return;
     dragY = Math.min(0, e.touches[0].clientY - startY);
     screen.style.transition = 'none';
-    screen.style.transform = 'translateY(' + dragY + 'px)';
+    screen.style.transform = 'translateY(' + dragY * 0.6 + 'px)';
+    screen.style.opacity = Math.max(0.2, 1 + dragY / (window.innerHeight * 0.8));
   }, { passive: true });
 
   function endSwipe(e) {
     if (startY === null) return;
     startY = null;
-    screen.style.transition = 'transform 0.6s ease';
     if (e.type === 'touchend' && dragY < -60) {
       document.removeEventListener('keydown', onEnterKey);
-      screen.style.transform = 'translateY(-100%)';
+      screen.style.transition = 'transform 1.4s cubic-bezier(.22,.61,.36,1), opacity 1.2s ease-out';
+      screen.style.transform = 'translateY(-35%)';
+      screen.style.opacity = '0';
       screen.style.pointerEvents = 'none';
-      setTimeout(() => screen.remove(), 650);
+      setTimeout(() => screen.remove(), 1450);
     } else {
+      screen.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
       screen.style.transform = '';
-      setTimeout(() => { screen.style.transition = ''; }, 600);
+      screen.style.opacity = '';
+      setTimeout(() => { screen.style.transition = ''; }, 500);
     }
   }
 
