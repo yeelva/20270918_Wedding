@@ -918,6 +918,8 @@
       overflow: hidden;
     }
     #env-screen.fade-out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    /* lets the swipe-up gesture move the screen instead of scrolling the page behind it */
+    @media (max-width: 720px) { #env-screen { touch-action: none; } }
 
     /* ── Background photo ── */
     .splash-bg {
@@ -1930,6 +1932,40 @@ Drive over the Golden Gate Bridge for the view or take the Golden Gate Ferry to 
 
   btn.addEventListener('click', enterSite);
   document.addEventListener('keydown', onEnterKey);
+
+  // ── Swipe up to enter (mobile) ──
+  let startY = null, dragY = 0;
+
+  screen.addEventListener('touchstart', e => {
+    const mobile = window.matchMedia('(max-width: 720px)').matches;
+    startY = mobile && e.touches.length === 1 ? e.touches[0].clientY : null;
+    dragY = 0;
+  }, { passive: true });
+
+  screen.addEventListener('touchmove', e => {
+    if (startY === null) return;
+    dragY = Math.min(0, e.touches[0].clientY - startY);
+    screen.style.transition = 'none';
+    screen.style.transform = 'translateY(' + dragY + 'px)';
+  }, { passive: true });
+
+  function endSwipe(e) {
+    if (startY === null) return;
+    startY = null;
+    screen.style.transition = 'transform 0.6s ease';
+    if (e.type === 'touchend' && dragY < -60) {
+      document.removeEventListener('keydown', onEnterKey);
+      screen.style.transform = 'translateY(-100%)';
+      screen.style.pointerEvents = 'none';
+      setTimeout(() => screen.remove(), 650);
+    } else {
+      screen.style.transform = '';
+      setTimeout(() => { screen.style.transition = ''; }, 600);
+    }
+  }
+
+  screen.addEventListener('touchend', endSwipe);
+  screen.addEventListener('touchcancel', endSwipe);
 })();
 </script>
 
